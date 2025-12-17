@@ -1,0 +1,33 @@
+<h2>DATA FROM DATASERVICE EXAMPLE</h2>
+
+<!-- Product List -->
+    <div id="c" *ngFor="let product of products">
+        <p style="background-color: blueviolet; color: aliceblue">
+            {{ product.productId }} |
+            {{ product.brand }} |
+            {{ product.description }} |
+            {{ product.qty }} |
+            {{ product.price }}|
+            {{product.image}}
+        </p>
+         </div>
+        <hr color="black" />
+
+
+        <div>
+            Enter product Id:<input type="text" name="pid"  [(ngModel)]="productId">
+            <button name="find" (click)="getProduct()">Search</button>
+
+        </div>
+
+        <div>
+            {{ productd?.productId }} |
+            {{ productd?.brand }} |
+            {{ productd?.description }} |
+            {{ productd?.qty }} |
+            {{ productd?.price }}
+        </div>
+
+        
+        
+   

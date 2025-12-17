@@ -1,0 +1,25 @@
+<div class="card-container">
+
+  <div class="card" *ngFor="let product of products; let i = index">
+
+    <img [src]="product.image"
+         alt="{{ product.productId }}"
+         class="card-img">
+
+    <h3>{{ product.brand }}</h3>
+
+    <p><b>ID:</b> {{ product.productId }}</p>
+    <p>{{ product.description }}</p>
+
+    <p class="price">₹ {{ product.price }}</p>
+
+    <!-- Quantity Controls -->
+    <div class="qty-controls">
+      <button (click)="decreaseQty(i)">−</button>
+      <span>{{ product.qty}}</span>
+      <button (click)="increaseQty(i)">+</button>
+    </div>
+
+  </div>
+
+</div>

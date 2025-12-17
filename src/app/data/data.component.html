@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Data</title>
+
+    <style>
+        .container {
+            background-color: aquamarine;
+            padding: 20px;
+            width: 50%;
+            margin: auto;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+        }
+
+        
+        #c{
+            background-color: rgb(172, 100, 240);
+            width: fit-content;
+            
+        }
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        caption {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <p>Data works!</p>
+
+    <h3>Product Information</h3>
+
+    <h3>Product Id: {{ productId }}</h3>
+    <h3>Name: {{ productName }}</h3>
+    <h3>Description: {{ productDescription }}</h3>
+    <h3>Price: {{ price }}</h3>
+    <h3>Quantity: {{ qty }}</h3>
+
+    <h4>In Stock: {{ isAvailable }}</h4>
+
+    <h4>
+        Ship status:
+        <span [style.background-color]="shipping">
+            &nbsp;&nbsp;&nbsp;&nbsp;
+        </span>
+    </h4>
+
+    <!-- Order Section -->
+    <div>
+        <label>Enter Qty:</label>
+        <input
+            type="text"
+            name="pqty"
+            [(ngModel)]="orderedQty"
+            (keypress)="displayOrderedQty()"
+        />
+
+        <input
+            type="button"
+            value="Order"
+            [disabled]="canOrder"
+            (click)="placeOrder()"
+        />
+    </div>
+
+    <br>
+
+    <div>
+        <input type="button" value="-" (click)="minusOrder()" />
+        <input type="text" [value]="presentQty" />
+        <input type="button" value="+" (click)="plusOrder()" />
+    </div>
+
+    <hr size="3" color="blue">
+
+    <!-- Membership Section -->
+    <div *ngIf="isMember; else nonmember">
+        <h4>Welcome member! You can avail the following coupons 🎉</h4>
+    </div>
+
+    <ng-template #nonmember>
+        <h4>Become a member and avail the following benefits!</h4>
+        <ul>
+            <li>10% discount on all electronics</li>
+            <li>Free annual maintenance for 3 years</li>
+            <li>15% discount on all home appliances</li>
+        </ul>
+    </ng-template>
+
+    <h2>Product List</h2>
+
+
+    <!-- Product List -->
+    <div id="c" *ngFor="let product of products">
+        <p>
+            {{ product.productId }} |
+            {{ product.brand }} |
+            {{ product.description }} |
+            {{ product.qty }} |
+            {{ product.price }}
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>
